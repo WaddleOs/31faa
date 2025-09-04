@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Çok Yakında — Prestij Tedarik</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0b63ff;
+      --white:#ffffff;
+      --black:#0b0b0b;
+      --bg-deep:#02040a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Montserrat',system-ui,Arial,sans-serif;background:linear-gradient(180deg,var(--bg-deep) 0%, #021029 60%, #000 100%);color:var(--white);overflow:hidden;}
+
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:3rem 1rem;
+      position:relative;
+    }
+
+    .card{
+      backdrop-filter: blur(6px) saturate(120%);
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.06);
+      padding:3.2rem 2.2rem;
+      border-radius:18px;
+      box-shadow: 0 8px 40px rgba(2,6,23,0.6);
+      max-width:900px;
+      width:100%;
+      position:relative;
+      z-index:2;
+    }
+
+    h1{font-size:clamp(28px,6vw,48px);margin:0 0 0.6rem;font-weight:800;color:var(--blue);letter-spacing:0.4px;text-transform:uppercase}
+    p.lead{font-size:clamp(18px,2.4vw,24px);margin:0 0 1rem;font-weight:600;color:var(--white)}
+    .sub{font-size:clamp(14px,1.6vw,16px);color:rgba(255,255,255,0.85);margin-top:6px}
+
+    .logo-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blue);vertical-align:middle;margin-right:10px;box-shadow:0 0 18px rgba(11,99,255,0.45)}
+
+    /* Kar efekt (snow) */
+    .snow{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:1;}
+    .snowflake{
+      position:absolute;
+      top:-10px;
+      background:var(--white);
+      border-radius:50%;
+      opacity:0.8;
+      animation-name:fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+
+    .footer-note{margin-top:1.4rem;font-size:13px;color:rgba(255,255,255,0.6)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px">
+        <span class="logo-dot"></span>
+        <div style="text-align:center">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.6)">Prestij Tedarik</div>
+        </div>
+      </div>
+
+      <h1>Çok Yakında</h1>
+      <p class="lead">Sizlerle Birlikte</p>
+      <div class="sub">Kuruluş aşamasındayız — en kısa zamanda hizmetinizdeyiz.</div>
+
+      <div class="footer-note">Bu sayfa sadece gösterim amaçlıdır. Renk teması: mavi · beyaz · siyah.</div>
+    </div>
+
+    <div class="snow" id="snow"></div>
+  </div>
+
+  <script>
+    (function(){
+      const CONTAINER = document.getElementById('snow');
+      const flakes = 80;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      function rand(min,max){ return Math.random()*(max-min)+min }
+
+      for(let i=0;i<flakes;i++){
+        const el = document.createElement('div');
+        el.className = 'snowflake';
+
+        const size = Math.round(rand(4,12));
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.left = Math.round(rand(0, vw)) + 'px';
+
+        const fallDuration = rand(5, 15);
+        const delay = rand(0, 15);
+
+        el.style.animationDuration = fallDuration + 's';
+        el.style.animationDelay = delay + 's';
+
+        CONTAINER.appendChild(el);
+      }
+    })();
+  </script>
+</body>
+</html>
